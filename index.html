@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aiko Converter ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #e8fdf7;
+    --surface: #ffffff;
+    --surface2: #f0fdf9;
+    --border: rgba(0,180,140,0.18);
+    --border2: rgba(0,180,140,0.35);
+    --accent: #00b894;
+    --accent2: #00a381;
+    --accent-bg: rgba(0,184,148,0.12);
+    --accent-glow: rgba(0,184,148,0.25);
+    --teal-light: #b2f0e5;
+    --teal-mid: #00cfa8;
+    --text: #1a5c50;
+    --text2: #3a8c7a;
+    --text3: #7ac4b4;
+    --amber: #ff9f43;
+    --amber-bg: rgba(255,159,67,0.12);
+    --pink: #ff6eb4;
+    --pink-bg: rgba(255,110,180,0.1);
+    --mono: 'Nunito', sans-serif;
+    --sans: 'Nunito', sans-serif;
+    --serif: 'Baloo 2', cursive;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Polka dot background - cute! */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(0,184,148,0.15) 2px, transparent 2px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating stars decoration */
+  body::after {
+    content: '✦ ✧ ✦ ✧ ✦ ✧ ✦ ✧';
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    font-size: 13px;
+    color: var(--accent);
+    opacity: 0.35;
+    letter-spacing: 6px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 40px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .logo-mark {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #00cfa8, #00b894);
+    border: 3px solid #fff;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    box-shadow: 0 4px 16px var(--accent-glow), 0 0 0 4px var(--teal-light);
+    animation: wiggle 3s ease-in-out infinite;
+  }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+  }
+
+  h1 span {
+    color: var(--accent);
+    display: inline-block;
+    position: relative;
+  }
+
+  h1 span::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 0; right: 0;
+    height: 4px;
+    background: var(--teal-light);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .subtitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-top: 6px;
+    padding-left: 66px;
+  }
+
+  /* Category tabs */
+  .tabs-wrapper {
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-family: var(--sans);
+    font-weight: 700;
+    border: 2px solid var(--border2);
+    border-radius: 50px;
+    background: var(--surface);
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.18s;
+    box-shadow: 0 2px 0 var(--border2);
+  }
+
+  .tab:hover {
+    border-color: var(--accent);
+    color: var(--accent2);
+    background: var(--accent-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 var(--border2);
+  }
+
+  .tab.active {
+    background: var(--accent);
+    border-color: var(--accent2);
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 4px 0 var(--accent2);
+    transform: translateY(-1px);
+  }
+
+  .tab-icon { font-size: 14px; }
+
+  /* Main card */
+  .card {
+    background: var(--surface);
+    border: 2.5px solid var(--teal-light);
+    border-radius: 24px;
+    padding: 28px;
+    animation: fadeUp 0.6s 0.2s ease both;
+    box-shadow: 0 8px 32px rgba(0,184,148,0.1), 0 2px 0 var(--teal-light);
+  }
+
+  .converter-grid {
+    display: grid;
+    grid-template-columns: 1fr 44px 1fr;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .field-label {
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 4px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  input[type="number"] {
+    width: 100%;
+    background: var(--surface2);
+    border: 2px solid var(--teal-light);
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 22px;
+    font-family: var(--serif);
+    font-weight: 700;
+    color: var(--text);
+    outline: none;
+    transition: all 0.15s;
+    -moz-appearance: textfield;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+  input[type="number"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+  }
+
+  select {
+    width: 100%;
+    background: var(--surface2);
+    border: 2px solid var(--teal-light);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-family: var(--sans);
+    font-weight: 600;
+    color: var(--text);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2300b894' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+
+  select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+  select option { background: #f0fdf9; color: #1a5c50; }
+
+  .unit-note {
+    font-size: 12px;
+    color: var(--text3);
+    min-height: 18px;
+    font-style: italic;
+  }
+
+  /* Swap button */
+  .swap-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 28px;
+  }
+
+  .swap-btn {
+    width: 42px;
+    height: 42px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text2);
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .swap-btn {
+    width: 46px;
+    height: 46px;
+    background: var(--accent);
+    border: 3px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: #fff;
+    transition: all 0.2s;
+    user-select: none;
+    box-shadow: 0 4px 0 var(--accent2), 0 6px 16px var(--accent-glow);
+  }
+
+  .swap-btn:hover {
+    background: var(--teal-mid);
+    transform: rotate(180deg) translateY(-2px);
+    box-shadow: 0 6px 0 var(--accent2), 0 8px 20px var(--accent-glow);
+  }
+
+  /* Result */
+  .result-section {
+    background: linear-gradient(135deg, rgba(0,184,148,0.10), rgba(178,240,229,0.25));
+    border: 2px solid var(--teal-light);
+    border-radius: 18px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .result-main {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .result-num {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .result-unit-name {
+    font-size: 16px;
+    color: var(--text2);
+    font-weight: 700;
+  }
+
+  .local-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    border: 2px solid rgba(255,159,67,0.25);
+    white-space: nowrap;
+  }
+
+  .result-note {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text3);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* Reference section */
+  .ref-section {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 2px dashed var(--teal-light);
+  }
+
+  .ref-title {
+    font-size: 12px;
+    font-family: var(--sans);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+
+  .ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+  }
+
+  .ref-item {
+    background: var(--surface2);
+    border: 2px solid var(--teal-light);
+    border-radius: 14px;
+    padding: 12px 14px;
+    transition: all 0.15s;
+  }
+
+  .ref-item:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px var(--accent-glow); }
+
+  .ref-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .ref-val {
+    font-family: var(--serif);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .ref-desc {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    line-height: 1.4;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 32px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text3);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .footer strong { color: var(--text2); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 560px) {
+    .converter-grid {
+      grid-template-columns: 1fr;
+    }
+    .swap-col { padding-top: 0; }
+    .swap-btn { transform: none; }
+    .swap-btn:hover { transform: rotate(270deg); }
+    h1 { font-size: 26px; }
+    .result-num { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-mark">🌟</div>
+      <h1>Aiko <span>Converter</span> ✨</h1>
+    </div>
+    <p class="subtitle">🌿 Tukar unit dengan mudah & seronok! Termasuk unit Malaysia 🇲🇾</p>
+  </div>
+
+  <div class="tabs-wrapper">
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="card">
+    <div class="converter-grid">
+      <div class="side">
+        <div>
+          <div class="field-label">✏️ Nilai Kamu</div>
+          <input type="number" id="val-from" value="1" step="any" oninput="convert('from')">
+        </div>
+        <div>
+          <div class="field-label">🔢 Unit Dari</div>
+          <select id="sel-from" onchange="onSelectChange()"></select>
+        </div>
+        <div class="unit-note" id="note-from"></div>
+      </div>
+
+      <div class="swap-col">
+        <div class="swap-btn" onclick="swapUnits()" title="Tukar">🔄</div>
+      </div>
+
+      <div class="side">
+        <div>
+          <div class="field-label">🎯 Jawapan</div>
+          <input type="number" id="val-to" step="any" oninput="convert('to')">
+        </div>
+        <div>
+          <div class="field-label">🔢 Unit Ke</div>
+          <select id="sel-to" onchange="onSelectChange()"></select>
+        </div>
+        <div class="unit-note" id="note-to"></div>
+      </div>
+    </div>
+
+    <div class="result-section" id="result-section">
+      <div>
+        <div class="result-main">
+          <span class="result-num" id="res-num">—</span>
+          <span class="result-unit-name" id="res-unit"></span>
+          <span class="local-badge" id="res-badge" style="display:none">🇲🇾 Unit Tempatan</span>
+        </div>
+        <div class="result-note" id="res-note"></div>
+      </div>
+    </div>
+
+    <div id="ref-section"></div>
+  </div>
+
+  <div class="footer">
+    Aiko Converter 🌟 — Dibina dengan 💚 untuk semua orang. Unit tempatan Malaysia berdasarkan <strong>sistem tradisional Melayu</strong> & piawaian negeri.
+  </div>
+</div>
+
+<script>
+const categories = {
+  "Panjang": {
+    emoji: "📏",
+    units: [
+      { name: "Meter (m)", factor: 1 },
+      { name: "Kilometer (km)", factor: 1000 },
+      { name: "Sentimeter (cm)", factor: 0.01 },
+      { name: "Milimeter (mm)", factor: 0.001 },
+      { name: "Kaki (ft)", factor: 0.3048 },
+      { name: "Inci (in)", factor: 0.0254 },
+      { name: "Ela / Yard", factor: 0.9144 },
+      { name: "Batu (mile)", factor: 1609.344 },
+      { name: "Nautical Mile", factor: 1852 },
+      { name: "Depa 🇲🇾", factor: 1.8288, local: true, note: "1 depa = 6 kaki — ukuran tradisional Melayu, digunakan untuk mengukur kedalaman air & tanah" },
+      { name: "Hasta 🇲🇾", factor: 0.4572, local: true, note: "1 hasta = 18 inci — diukur dari siku ke hujung jari tengah" },
+      { name: "Jengkal 🇲🇾", factor: 0.2286, local: true, note: "1 jengkal = 9 inci — rentangan dari ibu jari ke jari kelingking" },
+      { name: "Rantai (chain)", factor: 20.1168 },
+      { name: "Furlong", factor: 201.168 },
+    ],
+    refs: [
+      { name: "Depa", val: "= 6 kaki = 1.83 m", desc: "Ukur kedalaman air, tanah sawah (Semenanjung)" },
+      { name: "Hasta", val: "= 18 inci = 45.7 cm", desc: "Dari siku ke hujung jari, ukuran pakaian tradisional" },
+      { name: "Jengkal", val: "= 9 inci = 22.9 cm", desc: "Rentangan tangan, ukuran tidak formal" },
+    ]
+  },
+  "Berat": {
+    emoji: "⚖️",
+    units: [
+      { name: "Kilogram (kg)", factor: 1 },
+      { name: "Gram (g)", factor: 0.001 },
+      { name: "Miligram (mg)", factor: 0.000001 },
+      { name: "Tan Metrik", factor: 1000 },
+      { name: "Paun (lb)", factor: 0.453592 },
+      { name: "Auns (oz)", factor: 0.0283495 },
+      { name: "Tahil 🇲🇾", factor: 0.037799, local: true, note: "1 tahil = 37.8 g — digunakan untuk timbang emas, rempah & ubat tradisional" },
+      { name: "Kati 🇲🇾", factor: 0.60479, local: true, note: "1 kati = 16 tahil = 604.8 g — standard pasar tradisional Malaysia" },
+      { name: "Pikul 🇲🇾", factor: 60.479, local: true, note: "1 pikul = 100 kati = 60.48 kg — digunakan untuk getah, beras & komoditi" },
+      { name: "Mayam 🇲🇾", factor: 0.003779, local: true, note: "1 mayam = 3.78 g — ukuran emas komuniti Tamil/India di Malaysia" },
+      { name: "Gantang (beras) 🇲🇾", factor: 3.628, local: true, note: "1 gantang beras ≈ 3.628 kg — ukuran isipadu yang digunakan sebagai berat" },
+    ],
+    refs: [
+      { name: "Tahil", val: "= 37.8 g", desc: "Emas, rempah, ubat tradisional" },
+      { name: "Kati", val: "= 16 tahil = 604.8 g", desc: "Pasar basah, bahan makanan" },
+      { name: "Pikul", val: "= 100 kati = 60.48 kg", desc: "Getah, beras, komoditi pertanian" },
+      { name: "Mayam", val: "= 3.78 g", desc: "Ukuran emas (komuniti Tamil)" },
+    ]
+  },
+  "Luas": {
+    emoji: "🗺️",
+    units: [
+      { name: "Meter Persegi (m²)", factor: 1 },
+      { name: "Kilometer Persegi (km²)", factor: 1000000 },
+      { name: "Hektar (ha)", factor: 10000 },
+      { name: "Kaki Persegi (ft²)", factor: 0.092903 },
+      { name: "Inci Persegi (in²)", factor: 0.00064516 },
+      { name: "Ela Persegi (yd²)", factor: 0.836127 },
+      { name: "Ekar (acre)", factor: 4046.856 },
+      { name: "Relung 🇲🇾", factor: 28328.13, local: true, note: "1 relung = 7 ekar = 2.83 ha — unit tanah padi Semenanjung Malaysia" },
+      { name: "Relong (Perak) 🇲🇾", factor: 13378.67, local: true, note: "1 relong Perak = 3.31 ekar — berbeza dengan relung standard, khusus negeri Perak" },
+      { name: "Bahu (Sarawak) 🇲🇾", factor: 14164.6, local: true, note: "1 bahu = 3.5 ekar = 1.42 ha — unit tanah tradisional Sarawak" },
+      { name: "Jemba 🇲🇾", factor: 3347.17, local: true, note: "1 jemba ≈ 0.827 ekar — unit kecil untuk tanah sawah" },
+      { name: "Dekar (Sabah) 🇲🇾", factor: 10000, local: true, note: "Dekar = hektar di Sabah — digunakan dalam dokumen tanah rasmi Sabah" },
+    ],
+    refs: [
+      { name: "Relung", val: "= 7 ekar = 2.83 ha", desc: "Tanah padi, Semenanjung" },
+      { name: "Relong (Perak)", val: "= 3.31 ekar = 1.34 ha", desc: "Khusus negeri Perak sahaja" },
+      { name: "Bahu (Sarawak)", val: "= 3.5 ekar = 1.42 ha", desc: "Tanah NCR & pertanian Sarawak" },
+      { name: "Jemba", val: "≈ 0.83 ekar = 0.33 ha", desc: "Tanah sawah kecil" },
+    ]
+  },
+  "Isi Padu": {
+    emoji: "🪣",
+    units: [
+      { name: "Liter (L)", factor: 1 },
+      { name: "Mililiter (mL)", factor: 0.001 },
+      { name: "Meter Padu (m³)", factor: 1000 },
+      { name: "Sentimeter Padu (cm³/cc)", factor: 0.001 },
+      { name: "Gallon UK", factor: 4.54609 },
+      { name: "Gallon US", factor: 3.78541 },
+      { name: "Pint UK", factor: 0.568261 },
+      { name: "Fluid Ounce UK", factor: 0.0284131 },
+      { name: "Gantang 🇲🇾", factor: 4.54609, local: true, note: "1 gantang = 1 gallon UK = 4.55 L — ukuran beras, tepung & bahan kering" },
+      { name: "Cupak 🇲🇾", factor: 1.13652, local: true, note: "1 cupak = ¼ gantang = 1.14 L — ukuran masakan tradisional Melayu" },
+      { name: "Bambu 🇲🇾", factor: 0.56826, local: true, note: "1 bambu = ½ cupak ≈ 0.57 L — bekas buluh untuk ukur beras" },
+      { name: "Chupak (Sabah/Srwk) 🇲🇾", factor: 1.13652, local: true, note: "Chupak = Cupak — digunakan di Sabah dan Sarawak untuk beras & bahan makanan" },
+    ],
+    refs: [
+      { name: "Gantang", val: "= 4.546 L", desc: "Beras, tepung, biji-bijian" },
+      { name: "Cupak", val: "= ¼ gantang = 1.14 L", desc: "Masakan harian, santan" },
+      { name: "Bambu", val: "= ½ cupak ≈ 0.57 L", desc: "Bekas tradisional untuk beras" },
+      { name: "Chupak", val: "= 1.14 L", desc: "Sabah & Sarawak" },
+    ]
+  },
+  "Suhu": {
+    emoji: "🌡️",
+    units: [
+      { name: "Celsius (°C)", type: "temp" },
+      { name: "Fahrenheit (°F)", type: "temp" },
+      { name: "Kelvin (K)", type: "temp" },
+    ]
+  },
+  "Kelajuan": {
+    emoji: "💨",
+    units: [
+      { name: "km/jam (km/h)", factor: 1 },
+      { name: "m/saat (m/s)", factor: 3.6 },
+      { name: "Batu/jam (mph)", factor: 1.60934 },
+      { name: "Knot (nmi/h)", factor: 1.852 },
+      { name: "Kaki/saat (ft/s)", factor: 1.09728 },
+    ]
+  },
+  "Masa": {
+    emoji: "⏱️",
+    units: [
+      { name: "Milisaat (ms)", factor: 0.001 },
+      { name: "Saat (s)", factor: 1 },
+      { name: "Minit", factor: 60 },
+      { name: "Jam", factor: 3600 },
+      { name: "Hari", factor: 86400 },
+      { name: "Minggu", factor: 604800 },
+      { name: "Bulan (30 hari)", factor: 2592000 },
+      { name: "Tahun (365 hari)", factor: 31536000 },
+    ]
+  },
+  "Tekanan": {
+    emoji: "🔵",
+    units: [
+      { name: "Pascal (Pa)", factor: 1 },
+      { name: "Kilopascal (kPa)", factor: 1000 },
+      { name: "Megapascal (MPa)", factor: 1000000 },
+      { name: "Bar", factor: 100000 },
+      { name: "mbar", factor: 100 },
+      { name: "psi (lb/in²)", factor: 6894.76 },
+      { name: "atm", factor: 101325 },
+      { name: "mmHg / Torr", factor: 133.322 },
+      { name: "inHg", factor: 3386.39 },
+    ]
+  },
+  "Digital": {
+    emoji: "💾",
+    units: [
+      { name: "Bit (b)", factor: 1 },
+      { name: "Byte (B)", factor: 8 },
+      { name: "Kilobyte (KB)", factor: 8192 },
+      { name: "Megabyte (MB)", factor: 8388608 },
+      { name: "Gigabyte (GB)", factor: 8589934592 },
+      { name: "Terabyte (TB)", factor: 8796093022208 },
+      { name: "Petabyte (PB)", factor: 9007199254740992 },
+    ]
+  },
+  "Tenaga": {
+    emoji: "⚡",
+    units: [
+      { name: "Joule (J)", factor: 1 },
+      { name: "Kilojoule (kJ)", factor: 1000 },
+      { name: "Kalori (cal)", factor: 4.184 },
+      { name: "Kilokalori (kcal)", factor: 4184 },
+      { name: "Watt-jam (Wh)", factor: 3600 },
+      { name: "Kilowatt-jam (kWh)", factor: 3600000 },
+      { name: "BTU", factor: 1055.06 },
+      { name: "Foot-pound (ft·lbf)", factor: 1.35582 },
+      { name: "eV (elektron-volt)", factor: 1.602e-19 },
+    ]
+  },
+};
+
+let currentCat = "Panjang";
+
+function buildTabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = Object.keys(categories).map(cat => {
+    const c = categories[cat];
+    return `<button class="tab${cat===currentCat?' active':''}" onclick="selectCat('${cat}')"><span class="tab-icon">${c.emoji}</span>${cat}</button>`;
+  }).join('');
+}
+
+function buildSelects() {
+  const cat = categories[currentCat];
+  const units = cat.units;
+  const sf = document.getElementById("sel-from");
+  const st = document.getElementById("sel-to");
+  sf.innerHTML = units.map((u,i) => `<option value="${i}">${u.name}</option>`).join('');
+  st.innerHTML = units.map((u,i) => `<option value="${i}">${u.name}</option>`).join('');
+  if (units.length > 1) st.value = "1";
+  updateNotes();
+  convert('from');
+  buildRefs();
+}
+
+function buildRefs() {
+  const cat = categories[currentCat];
+  const sec = document.getElementById("ref-section");
+  if (!cat.refs || cat.refs.length === 0) { sec.innerHTML = ''; return; }
+  sec.innerHTML = `
+    <div class="ref-section">
+      <div class="ref-title">📌 Tahukah kamu? Unit Tempatan Malaysia!</div>
+      <div class="ref-grid">
+        ${cat.refs.map(r => `
+          <div class="ref-item">
+            <div class="ref-name">${r.name}</div>
+            <div class="ref-val">${r.val}</div>
+            <div class="ref-desc">${r.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+}
+
+function updateNotes() {
+  const cat = categories[currentCat];
+  const units = cat.units;
+  const fi = parseInt(document.getElementById("sel-from").value);
+  const ti = parseInt(document.getElementById("sel-to").value);
+  document.getElementById("note-from").textContent = units[fi].note || '';
+  document.getElementById("note-to").textContent = units[ti].note || '';
+}
+
+function onSelectChange() {
+  updateNotes();
+  convert('from');
+}
+
+function convertTemp(val, fromName, toName) {
+  let c;
+  if (fromName.includes('°C')) c = val;
+  else if (fromName.includes('°F')) c = (val - 32) * 5/9;
+  else c = val - 273.15;
+  if (toName.includes('°C')) return c;
+  if (toName.includes('°F')) return c * 9/5 + 32;
+  return c + 273.15;
+}
+
+function fmt(v) {
+  if (isNaN(v)) return '—';
+  if (Math.abs(v) < 0.000001 && v !== 0) return v.toExponential(4);
+  if (Math.abs(v) >= 1e10) return v.toExponential(4);
+  const str = parseFloat(v.toPrecision(10)).toString();
+  return str;
+}
+
+function convert(dir) {
+  const cat = categories[currentCat];
+  const units = cat.units;
+  const sf = document.getElementById("sel-from");
+  const st = document.getElementById("sel-to");
+  const vf = document.getElementById("val-from");
+  const vt = document.getElementById("val-to");
+  const fi = parseInt(sf.value), ti = parseInt(st.value);
+  const fu = units[fi], tu = units[ti];
+  const inputEl = dir === 'from' ? vf : vt;
+  const outputEl = dir === 'from' ? vt : vf;
+  const fromU = dir === 'from' ? fu : tu;
+  const toU = dir === 'from' ? tu : fu;
+
+  const val = parseFloat(inputEl.value);
+  if (isNaN(val)) {
+    document.getElementById("res-num").textContent = '—';
+    return;
+  }
+
+  let result;
+  if (currentCat === "Suhu") {
+    result = convertTemp(val, fromU.name, toU.name);
+  } else {
+    result = val * fromU.factor / toU.factor;
+  }
+
+  outputEl.value = fmt(result);
+
+  document.getElementById("res-num").textContent = fmt(result);
+  document.getElementById("res-unit").textContent = toU.name.replace(/🇲🇾/g, '').trim();
+  const badge = document.getElementById("res-badge");
+  badge.style.display = toU.local ? 'inline-flex' : 'none';
+  document.getElementById("res-note").textContent = toU.note || '';
+}
+
+function swapUnits() {
+  const sf = document.getElementById("sel-from");
+  const st = document.getElementById("sel-to");
+  const vf = document.getElementById("val-from");
+  const vt = document.getElementById("val-to");
+  const tmp = sf.value; sf.value = st.value; st.value = tmp;
+  const tmpv = vf.value; vf.value = vt.value; vt.value = tmpv;
+  updateNotes();
+  convert('from');
+}
+
+function selectCat(cat) {
+  currentCat = cat;
+  buildTabs();
+  buildSelects();
+}
+
+buildTabs();
+buildSelects();
+</script>
+</body>
+</html>
